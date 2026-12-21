@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notepad Game</title>
+    <style>
+        body {
+            margin: 0;
+            background: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+        canvas {
+            background: #111;
+            border: 2px solid #fff;
+            max-width: 100%;
+            max-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+// Game variables
+let player = { x: 180, y: 500, size: 40, speed: 8 };
+let obstacles = [];
+let score = 0;
+let gameOver = false;
+let spawnTimer = 0;
+
+// Handle Keyboard Controls (Laptop)
+let keys = {};
+window.addEventListener("keydown", (e) => keys[e.code] = true);
+window.addEventListener("keyup", (e) => keys[e.code] = false);
+
+// Handle Touch/Click Controls (Mobile/Mouse)
+window.addEventListener("pointerdown", (e) => {
+    if (gameOver) {
+        resetGame();
+        return;
+    }
+    // Tap left side to go left, right side to go right
+    if (e.clientX < window.innerWidth / 2) {
+        player.x -= 40;
+    } else {
+        player.x += 40;
+    }
+});
+
+function spawnObstacle() {
+    let size = Math.random() * 30 + 20;
+    let x = Math.random() * (canvas.width - size);
+    obstacles.push({ x: x, y: -size, size: size, speed: Math.random() * 3 + 3 });
+}
+
+function resetGame() {
+    player.x = 180;
+    obstacles = [];
+    score = 0;
+    gameOver = false;
+    update();
+}
+
+function update() {
+    if (gameOver) {
+        ctx.fillStyle = "white";
+        ctx.font = "30px sans-serif";
+        ctx.fillText("GAME OVER", 110, 250);
+        ctx.font = "20px sans-serif";
+        ctx.fillText("Score: " + score, 160, 290);
+        ctx.fillText("Click or Tap to Restart", 100, 340);
+        return;
+    }
+
+    // Move player with keys
+    if (keys["ArrowLeft"] && player.x > 0) player.x -= player.speed;
+    if (keys["ArrowRight"] && player.x < canvas.width - player.size) player.x += player.speed;
+
+    // Clear Canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw Player
+    ctx.fillStyle = "#00ffcc";
+    ctx.fillRect(player.x, player.y, player.size, player.size);
+
+    // Spawn obstacles
+    spawnTimer++;
+    if (spawnTimer % 30 === 0) spawnObstacle();
+
+    // Update and Draw Obstacles
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+        let o = obstacles[i];
+        o.y += o.speed;
+
+        // Draw Obstacle
+        ctx.fillStyle = "#ff3366";
+        ctx.fillRect(o.x, o.y, o.size, o.size);
+
+        // Collision detection
+        if (player.x < o.x + o.size &&
+            player.x + player.size > o.x &&
+            player.y < o.y + o.size &&
+            player.y + player.size > o.y) {
+            gameOver = true;
+        }
+
+        // Remove off-screen obstacles and add score
+        if (o.y > canvas.height) {
+            obstacles.splice(i, 1);
+            score++;
+        }
+    }
+
+    // Draw Score
+    ctx.fillStyle = "white";
+    ctx.font = "20px sans-serif";
+    ctx.fillText("Score: " + score, 15, 30);
+
+    requestAnimationFrame(update);
+}
+
+// Start the game loop
+update();
+</script>
+
+</body>
+</html>
