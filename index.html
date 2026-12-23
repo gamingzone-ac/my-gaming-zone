@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  background: linear-gradient(135deg, #080014, #101044, #080014);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #00eaff;
+  text-align: center;
+  text-shadow: 0 0 10px #00eaff, 0 0 25px #8a2bff;
+}
+
+button {
+  background: linear-gradient(90deg, #8a2bff, #00cfff);
+  color: white;
+  border: 2px solid #00eaff;
+  padding: 12px 25px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 0 12px #8a2bff;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px #00eaff;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 22px #00cfff;
+}
+.games {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 25px;
+}
+
+.card {
+  background: rgba(21, 16, 43, 0.9);
+  border: 2px solid #8a2bff;
+  border-radius: 18px;
+  padding: 25px;
+  width: 240px;
+  text-align: center;
+  box-shadow: 0 0 15px #8a2bff, inset 0 0 10px rgba(138, 43, 255, 0.2);
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 20px #00eaff, 0 0 40px #8a2bff;
+  border-color: #00eaff;
+  background: #201443;
+}
+.card h2 {
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff;
+}
+
+.card p {
+  color: #ddd;
+}
+.tagline {
+  text-align: center;
+  color: #c77dff;
+  font-size: 20px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px #a855f7;
+  margin-bottom: 30px;
+}
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  background: #080018;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #00eaff;
+  font-family: Arial;
+}
+
+#loadingScreen h1 {
+  font-size: 40px;
+  text-shadow: 0 0 15px #00eaff;
+  animation: glow 1s infinite alternate;
+}
+
+.loader {
+  width: 180px;
+  height: 8px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loader::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #00eaff;
+  animation: loading 2s infinite;
+}
+
+@keyframes loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #00eaff; }
+  to { text-shadow: 0 0 25px #a000ff; }
+}
+</style>
+<title>My Gaming Zone</title>
+<style>
+body {
+  background: #101124;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+}
+header {
+  background: #24264b;
+  padding: 25px;
+}
+
+h1 {
+  color: #00eaff;
+  text-align: center;
+  text-shadow: 0 0 10px #00eaff, 0 0 25px #8a2bff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #00eaff;
+  }
+  to {
+    text-shadow: 0 0 25px #00eaff, 0 0 40px #8a2bff;
+  }
+}
+
+.games {
+  display: flex;
+  justify-content: center;
+  
+wrap: wrap;
+  gap: 20px;
+  padding: 25px;
+}
+.card {
+  background: #24264b;
+  padding: 25px;
+  border-radius: 15px;
+  width: 250px;
+}
+button {
+  background: #00c8ff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 5px;
+}
+button:hover { background: #00ffbb; }
+#game {
+  background: #24264b;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 500px;
+  border-radius: 15px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  color: #00eaff;
+  border-top: 1px solid #8a2bff;
+  text-shadow: 0 0 10px #00eaff;
+  background: #100a24;
+}
+body {
+  background-image:
+    radial-gradient(circle at 20% 20%, #251052 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, #101b50 0%, transparent 40%),
+    linear-gradient(135deg, #080014, #101044);
+  background-attachment: fixed;
+}
+</style>
+</head>
+<body>
+<div id="loadingScreen">
+  <h1>🎮 GAMING ZONE</h1>
+  <p>GET READY TO PLAY!</p>
+  <div class="loader"></div>
+  <p>Loading...</p>
+</div>
+<audio id="bgMusic" loop>
+  <source src="maksymmalko-8-bit-gaming-background-music-358443.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="toggleMusic()">🎵 Music ON/OFF</button>
+
+<script>
+function toggleMusic() {
+  let music = document.getElementById("bgMusic");
+
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+</script>
+
+<header>
+<h1>🎮 WELCOME TO MY GAMING ZONE 🎮</h1>
+<p class="tagline">🔥 PLAY • COMPETE • WIN 🔥</p>
+<p>Play • Challenge • Win</p>
+<p>Explore exciting games and test your skills!</p>
+<p>Welcome to the ultimate gaming website!</p>
+</header>
+
+<div class="games">
+<div class="card">
+<h2>🐍 Snake Game</h2>
+<p>Play the classic snake game.</p>
+<button onclick="snake()">Play Now</button>
+</div>
+
+<div class="card">
+<h2>✊ Rock Paper Scissors</h2>
+<p>Play against the computer.</p>
+<button onclick="rps()">Play Now</button>
+</div>
+
+<div class="card">
+<h2>❌ Tic Tac Toe</h2>
+<p>Challenge yourself in Tic Tac Toe.</p>
+<button onclick="tic()">Play Now</button>
+</div>
+
+<div class="card">
+<h2>🏏 Cricket Challenge</h2>
+<p>Score the target in 3 overs!</p>
+<button onclick="cricket()">Play Now</button>
+</div>
+<div class="card">
+<h2>🧱 Brick Breaker</h2>
+<p>Break all the bricks and win!</p>
+<button onclick="startBrickBreaker()">Play Now</button>
+</div>
+</div>
+<div id="game">
+<h2>Select a game to start!</h2>
+</div>
+
+<script>
+
+let snakeTimer;
+
+function snake() {
+clearInterval(snakeTimer);
+
+document.getElementById("game").innerHTML = `
+<h2>🐍 Snake Game</h2>
+<p>Use arrow keys to move.</p>
+<h3 id="score">Score: 0</h3>
+<canvas id="canvas" width="400" height="300"
+style="background:black;max-width:100%;"></canvas>
+<p id="status">Collect the red food!</p>
+<button onclick="snake()">Restart Game</button>
+`;
+
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+let body = [{x:200,y:140}];
+let food = {x:100,y:100};
+let dx = 20, dy = 0;
+let score = 0;
+let running = true;
+
+window.onkeydown = function(e) {
+if(e.key === "ArrowUp" && dy === 0) {dx=0;dy=-20;}
+if(e.key === "ArrowDown" && dy === 0) {dx=0;dy=20;}
+if(e.key === "ArrowLeft" && dx === 0) {dx=-20;dy=0;}
+if(e.key === "ArrowRight" && dx === 0) {dx=20;dy=0;}
+};
+
+function draw() {
+if(!running) return;
+
+let head = {x:body[0].x+dx,y:body[0].y+dy};
+
+if(head.x<0 || head.x>=400 || head.y<0 || head.y>=300 ||
+body.some(p=>p.x===head.x && p.y===head.y)) {
+running=false;
+clearInterval(snakeTimer);
+document.getElementById("status").innerText="Game Over!";
+return;
+}
+
+body.unshift(head);
+
+if(head.x===food.x && head.y===food.y) {
+score++;
+document.getElementById("score").innerText="Score: "+score;
+food={x:Math.floor(Math.random()*20)*20,
+y:Math.floor(Math.random()*15)*20};
+} else {
+body.pop();
+}
+
+ctx.clearRect(0,0,400,300);
+ctx.fillStyle="red";
+ctx.fillRect(food.x,food.y,20,20);
+ctx.fillStyle="lime";
+body.forEach(p=>ctx.fillRect(p.x,p.y,19,19));
+}
+
+snakeTimer=setInterval(draw,150);
+}
+
+
+function tic() {
+document.getElementById("game").innerHTML =
+"<h2>Tic Tac Toe</h2><div id='board'></div><p id='result'></p><button onclick='tic()'>Restart</button>";
+let cells = ["","","","","","","","",""];
+let html = "<div style='display:grid;grid-template-columns:repeat(3,80px);justify-content:center;gap:5px'>";
+cells.forEach((v,i)=>{
+html += "<button style='height:70px;font-size:25px' onclick='move("+i+")' id='c"+i+"'></button>";
+});
+html += "</div>";
+document.getElementById("board").innerHTML = html;
+}
+let turn = "X";
+let locked = false;
+function move(i) {
+let c = document.getElementById("c"+i);
+if(c.innerText || locked) return;
+c.innerText = turn;
+let b = [...document.querySelectorAll("#board button")].map(x=>x.innerText);
+let wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+if(wins.some(w=>w.every(x=>b[x]===turn))) {
+document.getElementById("result").innerText = turn+" wins!";
+locked = true;
+return;
+}
+if(b.every(x=>x)) {
+document.getElementById("result").innerText = "It's a draw!";
+locked = true;
+return;
+}
+turn = turn==="X"?"O":"X";
+}
+function rps() {
+document.getElementById("game").innerHTML =
+"<h2>✊ Rock Paper Scissors</h2><p>Choose your move!</p><button onclick='play(\"Rock\")'>Rock</button><button onclick='play(\"Paper\")'>Paper</button><button onclick='play(\"Scissors\")'>Scissors</button><h3 id='answer'></h3>";
+}
+function play(user) {
+let choices = ["Rock","Paper","Scissors"];
+let computer = choices[Math.floor(Math.random()*3)];
+let result = user===computer?"Draw!":
+(user==="Rock"&&computer==="Scissors"||
+user==="Paper"&&computer==="Rock"||
+user==="Scissors"&&computer==="Paper")?"You win!":"Computer wins!";
+document.getElementById("answer").innerText =
+"You: "+user+" | Computer: "+computer+" | "+result;
+}
+
+
+function cricket() {
+  clearInterval(snakeTimer);
+
+  // Stop any previous Cricket match
+  clearInterval(window.cricketBallTimer);
+  clearTimeout(window.cricketNextBallTimer);
+
+  if (window.cricketKeyHandler) {
+    window.removeEventListener("keydown", window.cricketKeyHandler);
+  }
+
+  let target = Math.floor(Math.random() * 26) + 15;
+  let score = 0;
+  let wickets = 0;
+  let balls = 0;
+  let ballX = 12;
+  let deliveryActive = false;
+  let finished = false;
+
+  document.getElementById("game").innerHTML = `
+    <h2>🏏 Cricket Batting Challenge</h2>
+    <h3 id="cricketScore">Score: 0 / ${target}</h3>
+    <p id="cricketOvers">Overs: 0.0 / 3</p>
+    <p id="cricketWickets">Wickets: 0 / 3</p>
+
+    <div id="cricketField" style="
+      background:linear-gradient(#153d24,#247b35);
+      height:220px;
+      position:relative;
+      overflow:hidden;
+      border:3px solid #00eaff;
+      border-radius:12px;
+    ">
+      <div style="position:absolute;left:5%;top:65px;font-size:45px;">🤾</div>
+      <div style="position:absolute;right:5%;top:65px;font-size:45px;">🏏</div>
+      <div id="cricketBall" style="
+        position:absolute;left:12%;top:105px;
+        font-size:25px;transition:none;
+      ">🔴</div>
+      <div style="
+        position:absolute;left:35%;right:15%;bottom:20px;
+        height:35px;background:#c9a16b;
+      "></div>
+    </div>
+
+    <h3 id="cricketMessage">Get ready!</h3>
+    <p>Press SPACEBAR to hit the ball!</p>
+    <button onclick="cricket()">Restart Match</button>
+  `;
+
+  function updateScore() {
+    document.getElementById("cricketScore").innerText =
+      "Score: " + score + " / " + target;
+
+    document.getElementById("cricketOvers").innerText =
+      "Overs: " + Math.floor(balls / 6) + "." + (balls % 6) + " / 3";
+
+    document.getElementById("cricketWickets").innerText =
+      "Wickets: " + wickets + " / 3";
+  }
+
+  function endMatch() {
+    finished = true;
+    deliveryActive = false;
+
+    clearInterval(window.cricketBallTimer);
+    clearTimeout(window.cricketNextBallTimer);
+
+    window.removeEventListener("keydown", window.cricketKeyHandler);
+    window.cricketKeyHandler = null;
+
+    document.getElementById("cricketMessage").innerText =
+      score >= target ? "🏆 YOU WIN!" : "❌ YOU LOSE!";
+  }
+
+  function scheduleNextBall() {
+    clearTimeout(window.cricketNextBallTimer);
+    window.cricketNextBallTimer = setTimeout(nextBall, 1000);
+  }
+
+  function nextBall() {
+    if (finished) return;
+
+    if (score >= target || balls >= 18 || wickets >= 3) {
+      endMatch();
+      return;
+    }
+
+    balls++;
+    ballX = 12;
+    deliveryActive = true;
+
+    document.getElementById("cricketBall").style.left = ballX + "%";
+    document.getElementById("cricketMessage").innerText =
+      "Ball coming! Press SPACEBAR!";
+
+    window.cricketBallTimer = setInterval(() => {
+      if (finished || !deliveryActive) return;
+
+      ballX += 1.5;
+
+      document.getElementById("cricketBall").style.left =
+        ballX + "%";
+
+      if (ballX >= 82) {
+        clearInterval(window.cricketBallTimer);
+        deliveryActive = false;
+        wickets++;
+
+        updateScore();
+
+        document.getElementById("cricketMessage").innerText =
+          "OUT! You missed the ball!";
+
+        scheduleNextBall();
+      }
+    }, 30);
+  }
+
+  window.cricketKeyHandler = function(e) {
+    if (e.code !== "Space" || e.repeat || !deliveryActive || finished) return;
+
+    e.preventDefault();
+
+    clearInterval(window.cricketBallTimer);
+    deliveryActive = false;
+
+    let runs = 0;
+
+    if (ballX >= 68) runs = 6;
+    else if (ballX >= 58) runs = 4;
+    else if (ballX >= 48) runs = 2;
+    else if (ballX >= 35) runs = 1;
+
+    if (runs === 0) {
+      wickets++;
+      document.getElementById("cricketMessage").innerText =
+        "OUT! Bad timing!";
+    } else {
+      score += runs;
+      document.getElementById("cricketMessage").innerText =
+        "🎉 " + runs + " RUNS!";
+    }
+
+    updateScore();
+    scheduleNextBall();
+  };
+
+  window.addEventListener("keydown", window.cricketKeyHandler);
+
+  nextBall();
+}
+
+function startBrickBreaker() {
+  clearInterval(snakeTimer);
+
+  clearInterval(window.brickTimer);
+  window.removeEventListener("keydown", window.brickKeyHandler);
+
+  let score = 0;
+  let lives = 3;
+  let ballX = 50;
+  let ballY = 70;
+  let dx = 1;
+  let dy = -1;
+  let paddleX = 40;
+  let running = true;
+
+  let bricks = [];
+
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 7; c++) {
+      bricks.push({
+        x: 5 + c * 13,
+        y: 10 + r * 12,
+        active: true
+      });
+    }
+  }
+
+  document.getElementById("game").innerHTML = `
+    <h2>🧱 Brick Breaker</h2>
+    <h3 id="brickScore">Score: 0</h3>
+    <h3 id="brickLives">Lives: 3</h3>
+
+    <div id="brickField" style="
+      width:100%;
+      max-width:600px;
+      height:350px;
+      margin:auto;
+      position:relative;
+      overflow:hidden;
+      background:#080018;
+      border:3px solid #00eaff;
+      border-radius:12px;
+    ">
+      <div id="brickItems"></div>
+
+      <div id="brickBall" style="
+        position:absolute;
+        width:14px;
+        height:14px;
+        background:#00eaff;
+        border-radius:50%;
+        box-shadow:0 0 12px #00eaff;
+      "></div>
+
+      <div id="brickPaddle" style="
+        position:absolute;
+        bottom:12px;
+        width:20%;
+        height:12px;
+        background:#a000ff;
+        border-radius:8px;
+        box-shadow:0 0 12px #a000ff;
+      "></div>
+    </div>
+
+    <p>Use LEFT and RIGHT arrow keys to move.</p>
+    <button onclick="startBrickBreaker()">Restart Game</button>
+  `;
+
+  const field = document.getElementById("brickField");
+  const brickItems = document.getElementById("brickItems");
+
+  bricks.forEach((brick, i) => {
+    let div = document.createElement("div");
+    div.style.cssText = `
+      position:absolute;
+      left:${brick.x}%;
+      top:${brick.y}%;
+      width:11%;
+      height:8%;
+      background:${["#ff00aa","#a000ff","#00eaff","#ffcc00"][Math.floor(i / 7)]};
+      border-radius:4px;
+      box-shadow:0 0 8px currentColor;
+    `;
+    div.dataset.index = i;
+    brickItems.appendChild(div);
+  });
+
+  const ball = document.getElementById("brickBall");
+  const paddle = document.getElementById("brickPaddle");
+
+  function draw() {
+    ball.style.left = ballX + "%";
+    ball.style.top = ballY + "%";
+    paddle.style.left = paddleX + "%";
+  }
+
+  function finish(message) {
+    running = false;
+    clearInterval(window.brickTimer);
+    window.removeEventListener("keydown", window.brickKeyHandler);
+    document.getElementById("brickScore").innerText = message;
+  }
+
+  let leftPressed = false;
+let rightPressed = false;
+
+window.brickKeyHandler = function(e) {
+  if (!running) return;
+
+  if (e.key === "ArrowLeft") {
+    leftPressed = true;
+    e.preventDefault();
+  }
+
+  if (e.key === "ArrowRight") {
+    rightPressed = true;
+    e.preventDefault();
+  }
+};
+
+window.addEventListener("keydown", window.brickKeyHandler);
+
+window.brickKeyUpHandler = function(e) {
+  if (e.key === "ArrowLeft") leftPressed = false;
+  if (e.key === "ArrowRight") rightPressed = false;
+};
+
+window.addEventListener("keyup", window.brickKeyUpHandler);
+  window.brickTimer = setInterval(() => {
+    if (!running) return;
+
+if (leftPressed) {
+  paddleX = Math.max(0, paddleX - 1);
+}
+
+if (rightPressed) {
+  paddleX = Math.min(80, paddleX + 1);
+}
+
+ballX += dx;
+ballY += dy;
+    if (ballX <= 0 || ballX >= 97) dx *= -1;
+    if (ballY <= 0) dy *= -1;
+
+    // Paddle collision
+    if (ballY >= 91 && ballX >= paddleX && ballX <= paddleX + 20 && dy > 0) {
+      dy = -Math.abs(dy);
+    }
+
+    // Brick collision
+    let hitBrick = bricks.find(brick =>
+      brick.active &&
+      ballX >= brick.x &&
+      ballX <= brick.x + 11 &&
+      ballY >= brick.y &&
+      ballY <= brick.y + 8
+    );
+
+    if (hitBrick) {
+      hitBrick.active = false;
+      dy = -Math.abs(dy);
+      score += 10;
+
+      let brickDiv = brickItems.querySelector(
+        '[data-index="' + bricks.indexOf(hitBrick) + '"]'
+      );
+
+      if (brickDiv) brickDiv.remove();
+
+      document.getElementById("brickScore").innerText =
+        "Score: " + score;
+
+      if (bricks.every(brick => !brick.active)) {
+        finish("🏆 YOU WIN! Score: " + score);
+        return;
+      }
+    }
+
+    // Ball missed
+    if (ballY >= 100) {
+      lives--;
+      document.getElementById("brickLives").innerText =
+        "Lives: " + lives;
+
+      if (lives <= 0) {
+        finish("❌ GAME OVER! Score: " + score);
+        return;
+      }
+
+      ballX = 50;
+      ballY = 70;
+      dx = 1;
+      dy = -1;
+    }
+
+    draw();
+  }, 16);
+
+  draw();
+}
+
+
+</script>
+<footer style="
+background:#24264b;
+padding:20px;
+margin-top:30px;
+color:white;
+">
+<h3>🎮 My Gaming Zone</h3>
+<p>Created by: Student | Class XI</p>
+<p>Built using HTML, CSS and JavaScript</p>
+<p>© 2026 My Gaming Zone | All Rights Reserved</p>
+</footer>
+<script>
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    document.getElementById("loadingScreen").style.display = "none";
+  }, 2500);
+});
+</script>
+</body>
+
+<script>
+const SUPABASE_URL = "https://xuztyswzsmsxwiwxcfpq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_xLlOLpC1-Hy-b4FsDns30Q_S5rUdHp6";
+
+const stats = document.createElement("div");
+stats.innerHTML = `
+  <h2>🌍 Worldwide Game Plays</h2>
+  <p>🐍 Snake: <span id="snakeCount">Loading...</span></p>
+  <p>❌ Tic Tac Toe: <span id="ticCount">Loading...</span></p>
+  <p>✊ Rock Paper Scissors: <span id="rpsCount">Loading...</span></p>
+`;
+stats.style.cssText =
+  "background:#222;color:white;padding:15px;margin:20px;text-align:center;border-radius:12px;";
+document.body.appendChild(stats);
+
+async function loadCounts() {
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/game_counts?select=game,plays",
+      { headers: { apikey: SUPABASE_KEY } }
+    );
+    const data = await response.json();
+
+    if (!response.ok) throw new Error("Could not load counts");
+
+    data.forEach(item => {
+      const id = {
+        "Snake": "snakeCount",
+        "Tic Tac Toe": "ticCount",
+        "Rock Paper Scissors": "rpsCount"
+      }[item.game];
+
+      if (id) document.getElementById(id).textContent = item.plays;
+    });
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+async function countPlay(game) {
+  try {
+    await fetch(
+      SUPABASE_URL + "/rest/v1/rpc/increment_game_play",
+      {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ p_game: game })
+      }
+    );
+    loadCounts();
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+const oldSnake = window.snake;
+window.snake = function() {
+  countPlay("Snake");
+  return oldSnake.apply(this, arguments);
+};
+
+const oldTic = window.tic;
+window.tic = function() {
+  countPlay("Tic Tac Toe");
+  return oldTic.apply(this, arguments);
+};
+
+const oldRps = window.rps;
+window.rps = function() {
+  countPlay("Rock Paper Scissors");
+  return oldRps.apply(this, arguments);
+};
+
+loadCounts();
+</script>
+
+</html>
+
