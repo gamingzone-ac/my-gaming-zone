@@ -269,7 +269,11 @@ function toggleMusic() {
     <p>Fly through pipes and beat your high score!</p>
     <button onclick="startFlappyBird()">Play Now</button>
 </div>
-
+<div class="card">
+    <h2>🏃 Neon Endless Runner</h2>
+    <p>Run, jump, collect coins and avoid obstacles!</p>
+    <button onclick="startEndlessRunner()">Play Now</button>
+</div>
 </div>
 <div id="game">
 <h2>Select a game to start!</h2>
@@ -744,6 +748,166 @@ ballY += dy;
   draw();
 }
 
+
+
+function startEndlessRunner() {
+    const game = document.getElementById("game");
+
+    game.innerHTML = `
+        <h2>🏃 Neon Endless Runner</h2>
+        <h3>Score: <span id="runnerScore">0</span>
+        | Coins: <span id="runnerCoins">0</span></h3>
+        <canvas id="runnerCanvas" width="360" height="500"
+        style="max-width:100%;background:#101044;border:3px solid #00eaff;border-radius:12px"></canvas>
+        <p>Use ← → to move and SPACE to jump</p>
+        <button onclick="startEndlessRunner()">Restart</button>
+    `;
+
+    const canvas = document.getElementById("runnerCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let lane = 1;
+    let jump = 0;
+    let jumping = false;
+    let obstacles = [];
+    let coins = [];
+    let score = 0;
+    let coinCount = 0;
+    let frame = 0;
+    let speed = 3;
+    let running = true;
+    let animation;
+
+    function keyHandler(e) {
+    if (e.code === "Space") {
+        e.preventDefault();
+
+        if (!jumping) {
+            jumping = true;
+            jump = 100;
+        }
+    }
+
+    if (e.key === "ArrowLeft" && lane > 0) lane--;
+    if (e.key === "ArrowRight" && lane < 2) lane++;
+}
+
+    document.addEventListener("keydown", keyHandler);
+
+    function draw() {
+        if (!running) return;
+
+        ctx.clearRect(0, 0, 360, 500);
+
+        // Road and lanes
+        ctx.fillStyle = "#222244";
+        ctx.fillRect(35, 0, 290, 500);
+
+        ctx.strokeStyle = "#00eaff";
+        ctx.setLineDash([15, 15]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(131, 0);
+        ctx.lineTo(131, 500);
+        ctx.moveTo(229, 0);
+        ctx.lineTo(229, 500);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        frame++;
+        speed = Math.min(7, 3 + score / 250);
+
+        if (frame % 65 === 0) {
+            obstacles.push({
+                lane: Math.floor(Math.random() * 3),
+                y: -40
+            });
+        }
+
+        if (frame % 45 === 0) {
+            coins.push({
+                lane: Math.floor(Math.random() * 3),
+                y: -20
+            });
+        }
+
+        const playerX = 83 + lane * 97;
+        const playerY = 410 - jump;
+
+        if (jumping) {
+            jump -= 5;
+            if (jump <= 0) {
+                jump = 0;
+                jumping = false;
+            }
+        }
+
+        // Draw obstacles
+        ctx.fillStyle = "#ff315b";
+        obstacles.forEach(o => {
+            o.y += speed;
+            const x = 83 + o.lane * 97;
+
+            ctx.fillRect(x - 18, o.y, 36, 35);
+
+            if (
+                o.lane === lane &&
+                o.y > playerY - 30 &&
+                o.y < playerY + 25 &&
+                jump < 35
+            ) {
+                running = false;
+            }
+        });
+
+        // Draw coins
+        ctx.fillStyle = "#ffe600";
+        coins.forEach(c => {
+            c.y += speed;
+            const x = 83 + c.lane * 97;
+
+            ctx.beginPath();
+            ctx.arc(x, c.y, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (
+                c.lane === lane &&
+                c.y > playerY - 15 &&
+                c.y < playerY + 25
+            ) {
+                c.collected = true;
+                coinCount++;
+                document.getElementById("runnerCoins").textContent = coinCount;
+            }
+        });
+
+        obstacles = obstacles.filter(o => o.y < 520);
+        coins = coins.filter(c => c.y < 520 && !c.collected);
+
+        // Player
+        ctx.fillStyle = "#00eaff";
+        ctx.fillRect(playerX - 15, playerY, 30, 40);
+
+        score++;
+        document.getElementById("runnerScore").textContent = score;
+
+        if (running) {
+            animation = requestAnimationFrame(draw);
+        } else {
+            document.removeEventListener("keydown", keyHandler);
+            cancelAnimationFrame(animation);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 28px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText("GAME OVER!", 180, 240);
+            ctx.font = "18px Arial";
+            ctx.fillText("Score: " + score, 180, 275);
+        }
+    }
+
+    draw();
+}
 
 </script>
 <footer style="
