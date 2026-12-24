@@ -274,6 +274,11 @@ function toggleMusic() {
     <p>Run, jump, collect coins and avoid obstacles!</p>
     <button onclick="startEndlessRunner()">Play Now</button>
 </div>
+<div class="card">
+    <h2>⚽ Penalty Shootout</h2>
+    <p>Score goals past the goalkeeper in 5 shots!</p>
+    <button onclick="startPenaltyShootout()">Play Now</button>
+</div>
 </div>
 <div id="game">
 <h2>Select a game to start!</h2>
@@ -907,6 +912,68 @@ function startEndlessRunner() {
     }
 
     draw();
+}
+
+function startPenaltyShootout() {
+    const game = document.getElementById("game");
+
+    game.innerHTML = `
+        <h2>⚽ Penalty Shootout</h2>
+        <h3>Shot: <span id="shotNo">0</span>/5</h3>
+        <h3>Goals: <span id="goals">0</span></h3>
+
+        <div style="background:#075b35;padding:25px;border:4px solid white;border-radius:12px;margin:15px auto;max-width:400px">
+            <div style="font-size:65px">🥅</div>
+            <div id="keeper" style="font-size:55px">🧤</div>
+            <div id="ball" style="font-size:45px">⚽</div>
+        </div>
+
+        <h3 id="penaltyMessage">Choose your shot direction!</h3>
+
+        <button id="leftShot">⬅️ Left</button>
+        <button id="centerShot">⬆️ Center</button>
+        <button id="rightShot">➡️ Right</button>
+
+        <br><br>
+        <button onclick="startPenaltyShootout()">Restart</button>
+    `;
+
+    let shots = 0;
+    let goals = 0;
+    let finished = false;
+
+    function takeShot(direction) {
+        if (finished) return;
+
+        shots++;
+
+        const keeper = ["left", "center", "right"]
+            [Math.floor(Math.random() * 3)];
+
+        document.getElementById("shotNo").textContent = shots;
+
+        if (direction !== keeper) {
+            goals++;
+            document.getElementById("penaltyMessage").textContent = "🎉 GOAL!";
+        } else {
+            document.getElementById("penaltyMessage").textContent = "🧤 SAVED!";
+        }
+
+        document.getElementById("goals").textContent = goals;
+
+        document.getElementById("keeper").textContent =
+            keeper === direction ? "🧤🙌" : "🧤";
+
+        if (shots === 5) {
+            finished = true;
+            document.getElementById("penaltyMessage").textContent =
+                "🏆 Match Over! You scored " + goals + " out of 5!";
+        }
+    }
+
+    document.getElementById("leftShot").onclick = () => takeShot("left");
+    document.getElementById("centerShot").onclick = () => takeShot("center");
+    document.getElementById("rightShot").onclick = () => takeShot("right");
 }
 
 </script>
