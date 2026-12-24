@@ -263,6 +263,13 @@ function toggleMusic() {
 <p>Break all the bricks and win!</p>
 <button onclick="startBrickBreaker()">Play Now</button>
 </div>
+
+<div class="card">
+    <h2>🐦 Flappy Bird</h2>
+    <p>Fly through pipes and beat your high score!</p>
+    <button onclick="startFlappyBird()">Play Now</button>
+</div>
+
 </div>
 <div id="game">
 <h2>Select a game to start!</h2>
@@ -757,6 +764,112 @@ window.addEventListener("load", function() {
   }, 2500);
 });
 </script>
+
+<script>
+
+function startFlappyBird() {
+    const game = document.getElementById("game");
+
+    game.innerHTML = `
+        <h2>🐦 Flappy Bird</h2>
+        <h3>Score: <span id="flappyScore">0</span></h3>
+        <canvas id="flappyCanvas" width="320" height="450"
+            style="background:#70c5ce;max-width:100%;border:3px solid #00eaff;border-radius:12px">
+        </canvas>
+        <p>Press SPACE or click to fly!</p>
+        <button onclick="startFlappyBird()">Restart</button>
+    `;
+
+    const canvas = document.getElementById("flappyCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let birdY = 200;
+    let velocity = 0;
+    let pipes = [];
+    let score = 0;
+    let frame = 0;
+    let running = true;
+
+    function flap() {
+        if (running) velocity = -5.5;
+    }
+
+    function keyHandler(e) {
+        if (e.code === "Space") {
+            e.preventDefault();
+            flap();
+        }
+    }
+
+    document.addEventListener("keydown", keyHandler);
+    canvas.addEventListener("click", flap);
+
+    function draw() {
+        if (!running) return;
+
+        ctx.clearRect(0, 0, 320, 450);
+
+        velocity += 0.25;
+        birdY += velocity;
+
+        if (frame % 95 === 0) {
+            let gap = 145;
+            let top = Math.random() * 180 + 30;
+            pipes.push({x:320, top:top, gap:gap, passed:false});
+        }
+
+        ctx.fillStyle = "#168b35";
+
+        for (let p of pipes) {
+            p.x -= 2;
+
+            ctx.fillRect(p.x, 0, 48, p.top);
+            ctx.fillRect(p.x, p.top + p.gap, 48, 450);
+
+            if (!p.passed && p.x + 48 < 65) {
+                score++;
+                p.passed = true;
+                document.getElementById("flappyScore").textContent = score;
+            }
+
+            if (
+                65 + 15 > p.x &&
+                65 - 15 < p.x + 48 &&
+                (birdY - 12 < p.top ||
+                 birdY + 12 > p.top + p.gap)
+            ) {
+                running = false;
+            }
+        }
+
+        pipes = pipes.filter(p => p.x > -50);
+
+        ctx.fillStyle = "#ffe600";
+        ctx.beginPath();
+        ctx.arc(65, birdY, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (birdY > 438 || birdY < 12) running = false;
+
+        if (running) {
+            frame++;
+            requestAnimationFrame(draw);
+        } else {
+            document.removeEventListener("keydown", keyHandler);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 28px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText("GAME OVER!", 160, 220);
+            ctx.font = "18px Arial";
+            ctx.fillText("Score: " + score, 160, 255);
+        }
+    }
+
+    draw();
+}
+
+</script>
+
 </body>
 
 <script>
